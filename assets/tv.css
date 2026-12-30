@@ -1,0 +1,151 @@
+.monitor {
+  width: min(263vw, 146svh);
+  height: 79svh;
+  top: 49.1%;
+}
+@media (min-aspect-ratio:11/10) {
+  .monitor {width:116vw; height:120svh; top:47.6%}
+}
+.monitor .ident {display:block}
+.monitor .ident > :last-child {container-type:size}
+.tv {
+  position:absolute; inset:0; color:white; text-align:center;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--signal,#fff) 23%,#10151e),#040507 85%);
+  font:500 min(5.65cqw,7.45cqh)/1.24 "Inter Variable",sans-serif;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:4.7cqh 7cqw;
+}
+.tuning {
+  display:flex; justify-content:space-between; color:var(--signal);
+  font:bold 5cqmin/1.2 monospace; letter-spacing:.12em;
+}
+.program {display:grid;justify-items:center;gap:3cqh}
+/* Tint the transparent wordmarks with the active channel's phosphor colour. */
+.program h2 {
+  width:min(82cqw,116cqh);
+  height:20cqh;
+  filter:drop-shadow(0 0 1.8cqh color-mix(in srgb,var(--signal) 32%,transparent));
+}
+.program h2::before {
+  content:"";
+  display:block;
+  height:100%;
+  background:linear-gradient(white -40%,var(--signal) 70%);
+  -webkit-mask:var(--logo) center / contain no-repeat;
+  mask:var(--logo) center / contain no-repeat;
+}
+/* FinTax24 has extra transparent space above and below its lettering. */
+.program h2[aria-label="FinTax24"]::before {
+  height:31cqh;
+  transform:translateY(-5.5cqh);
+}
+.program > img {width:75%}
+.program p {text-wrap:balance;max-width:29em}
+.program a {
+  pointer-events:auto; color:var(--signal); font:bold 5.25cqmin/1.2 monospace;
+  border:1px solid; padding:3cqh 5cqw; border-radius:2cqh;
+}
+.program a:hover,.program a:focus-visible {background:var(--signal);color:#111}
+.stations {display:flex;gap:2cqw;justify-content:center}
+.stations i {background:#ffffff47;width:2.3cqmin;height:2.3cqmin;border-radius:1em}
+.stations i.on {width:8cqmin;background:var(--signal);box-shadow:0 0 7px var(--signal)}
+.brands {grid-template-columns:repeat(4,minmax(0,1fr))}
+.toopso {color:#565669;font:900 min(4vw,2.6svh)/1 sans-serif;letter-spacing:-.06em}
+.brands button,[data-tv] {cursor:pointer}
+.brands .on {outline:2px solid var(--signal);box-shadow:0 0 1em var(--signal),inset 0 -5px 0 var(--signal)}
+@media (prefers-reduced-motion:no-preference) {
+  .tv::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-radial-gradient(#fff8,#0007 1px,transparent 2px) 0 0/5px 7px;
+    animation:noise .18s steps(5) forwards;
+  }
+  .tv.retune::after {animation-name:retune}
+  @keyframes retune {to {background-position:23px 42px;opacity:0}}
+  @keyframes noise {to {background-position:23px 42px;opacity:0}}
+}
+
+/* Leave room for the wider cabinet between the sliding panels. */
+.panel-left {left:-22vw}
+.panel-right {right:-22vw}
+.panel-heading {font-size:min(5.55vw,12svh)}
+.monitor > img {filter:brightness(1.14)}
+.monitor .ident {
+  box-shadow:0 0 3vw color-mix(in srgb,var(--signal) 25%,transparent);
+}
+.monitor::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 23% 37% at 50% 46%,transparent 55%,var(--signal) 76%,transparent 100%);
+  opacity:.12;
+}
+.brands :is(a,button) {
+  background:linear-gradient(white,color-mix(in srgb,var(--signal) 30%,#eee) 88%,var(--signal) 92%);
+}
+.brands :is(.on,a:hover,button:hover,:focus-visible) {
+  background:linear-gradient(color-mix(in srgb,var(--signal) 40%,white),var(--signal));
+  box-shadow:0 0 1.15em color-mix(in srgb,var(--signal) 76%,transparent),inset 0 -4px 1px #0002;
+}
+.brands .on img {filter:brightness(.65)}
+.toopso.on {color:#322444}
+
+#work.work-dark {
+  background:linear-gradient(#0a0a0a,#191e29 13%,#151923 90%,#181818);
+}
+#work .work-intro {
+  background:radial-gradient(ellipse at 75% 48%,#48d4fe30,transparent 44%),
+             radial-gradient(ellipse at 20% 67%,#ac77ff1a,transparent 45%);
+}
+.lamps {display:inline-flex;gap:.13em;vertical-align:baseline}
+.lamps i {
+  width:.17em;height:.17em;border-radius:50%;background:currentColor;
+  box-shadow:0 0 .22em color-mix(in srgb,currentColor 50%,transparent);
+}
+#work :is(article,.lamps i):nth-of-type(4n+1) {--accent:#70edff}
+#work :is(article,.lamps i):nth-of-type(4n+2) {--accent:#a8ef98}
+#work :is(article,.lamps i):nth-of-type(4n+3) {--accent:#ffba78}
+#work :is(article,.lamps i):nth-of-type(4n+4) {--accent:#d3afff}
+#work .lamps i, #work article .tabular-nums {color:var(--accent)}
+#work:not(.work-dark) article .tabular-nums {color:color-mix(in srgb,var(--accent) 42%,black)}
+#work article .size-14 {background:color-mix(in srgb,var(--accent) 45%,white);box-shadow:0 4px var(--accent),0 6px 24px #0003}
+#work article .h-px {background:linear-gradient(90deg,var(--accent),transparent)}
+@media(max-width:767px) {
+  #work .work-intro {background-position:center;background-image:radial-gradient(ellipse at 50% 68%,#48d4fe30,transparent 50%),radial-gradient(ellipse at 30% 28%,#ac77ff21,transparent 50%)}
+}
+@media(max-width:767px) {
+  #work .work-reel {background:#191e29}
+}
+
+/* The keyboard leaves the viewport before the gallery takes over. */
+.opening-range {position:absolute;top:0;left:0;width:1px;height:180svh;pointer-events:none}
+
+/* Avoid painting the rotating cards while their stage is scaled to zero.
+   Keep the rotation clock running so the same card appears on entry. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .gallery-stage {
+      animation:reveal-gallery steps(1,end) both;
+      animation-duration:auto;
+      animation-timeline:--lens;
+      animation-range:contain 20% contain 23%;
+    }
+    @keyframes reveal-gallery {from {visibility:hidden} to {visibility:visible}}
+  }
+}
+
+/* The moving reflection shares the existing glass layer's scroll exit. */
+.crt-reflection {display:none}
+@media (any-hover:hover) and (prefers-reduced-motion:no-preference) {
+  .crt-glass {pointer-events:auto}
+  .crt-reflection {
+    display:block;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:0;
+    background:
+      radial-gradient(ellipse 31% 34% at 50% 50%, #ecfaff1f, transparent),
+      linear-gradient(118deg, transparent 37%, #edf9ff1c 46%, #effbff0a 49%, transparent 50% 51%, #effbff12 52%, transparent 57%);
+    mask-image:radial-gradient(ellipse 47% 50%, black 20%, transparent 100%);
+    transition:transform 160ms ease-out, opacity 260ms ease-out;
+  }
+  .crt-reflection.lit {opacity:1}
+}

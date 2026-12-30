@@ -5,11 +5,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SEDANI DIGITAL PVT LTD</title>
+  <link rel="preload" as="image" href="assets/illustrations/noir-monitor.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/fonts/anton-latin-400-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/inter-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/brands/sedani-favicon.png">
   <link rel="stylesheet" href="assets/styles/space-grotesk.css">
   <link rel="stylesheet" href="assets/styles/anton.css">
   <link rel="stylesheet" href="assets/styles/inter.css">
   <link rel="stylesheet" href="assets/styles/tailwind.css">
+  <link rel="stylesheet" href="assets/tv.css">
+  <script defer src="assets/tv.js"></script>
 </head>
 <body class="font-[family-name:Inter_Variable] bg-[#0a0a0a] text-[#f2f2f2] antialiased">
 <input type="checkbox" id="skip" aria-label="Skip opening" class="sr-only peer/skip motion-reduce:hidden">
@@ -25,6 +30,7 @@
   overflow-clip peer-checked/skip:[&amp;_.curtain]:hidden peer-checked/skip:[&amp;_.boot]:animate-none!
   peer-checked/skip:[&amp;_.boot]:transform-none! peer-focus-visible/skip:[&amp;_label[for=skip]]:outline-4">
   <div class="relative motion-safe:snap-start [view-timeline-name:--lens] isolate overflow-clip ">
+    <span class="opening-range" aria-hidden="true"></span>
     <input type="checkbox" id="power" aria-label="Show team on monitor" class="sr-only peer/power">
     <div class="
       sticky top-0 overflow-hidden max-md:[--r:min(59vw,32svh)]! max-md:[--ay:51deg]! max-md:[--p:390vw]!
@@ -90,10 +96,10 @@
               motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scale(0)]
               motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
               <div class="absolute inset-0 boot motion-safe:[transform:rotate(360deg)_scale(1.27)] motion-safe:animate-[spin_4.12s_cubic-bezier(.42,0,.29,1)_1.95s_both]">
-                <div class="absolute left-1/2 top-1/2 w-[var(--sw)] h-[var(--sh)] -translate-x-1/2 -translate-y-[45.1%]">
-                  <img src="assets/illustrations/noir-monitor.png" alt="" class="absolute inset-0 size-full [mask-image:linear-gradient(transparent,#000_14%)] [@media(min-aspect-ratio:11/10)]:[mask-image:none]">
+                <div class="monitor absolute left-1/2 top-1/2 w-[var(--sw)] h-[var(--sh)] -translate-x-1/2 -translate-y-[45.1%]">
+                  <img fetchpriority="high" src="assets/illustrations/noir-monitor.webp" alt="" class="absolute inset-0 size-full [mask-image:linear-gradient(transparent,#000_14%)] [@media(min-aspect-ratio:11/10)]:[mask-image:none]">
                   <div class="absolute w-[28%] h-[31.7%] left-[50%] top-[45.1%] -translate-1/2">
-                    <div class="relative size-full overflow-hidden rounded-[10%/12%] ">
+                    <div class="crt-glass relative size-full overflow-hidden rounded-[10%/12%]">
                       <div class="relative size-full overflow-hidden">
                         <div class="relative overflow-hidden size-full">
                           <img src="assets/team/window-side-workstations.webp" alt="Window-side workstations in the Sedani Digital office" class="absolute inset-0 w-full h-full object-cover">
@@ -134,7 +140,16 @@
                               motion-safe:supports-[animation-timeline:view()]:[animation-range:contain_0%_contain_3%]
                               motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scaleY(0)]
                               motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
-                              <img src="assets/brands/sedani-wordmark.png" alt="" class="invert w-[68%] drop-shadow-[0_0_.45rem_#fff5]">
+                              <section class="tv" aria-label="Sedani product showcase">
+                                <div class="tuning"><span>● LIVE</span><span class="channel">CH 01</span></div>
+                                <div class="program">
+                                  <img src="assets/brands/sedani-wordmark.png" alt="Sedani" class="invert w-[68%] drop-shadow-[0_0_.45rem_#fff5]">
+                                  <h2 hidden></h2>
+                                  <p>Software for exam prep, accounting, hiring and personal websites.</p>
+                                  <a hidden target="_blank" rel="noopener">Visit website ↗</a>
+                                </div>
+                                <div class="stations" aria-hidden="true"></div>
+                              </section>
                               <div aria-hidden="true" class="absolute pointer-events-none inset-0 bg-[repeating-linear-gradient(transparent_0_2px,#0003_2px_3px)]">
                               </div>
                             </div>
@@ -161,6 +176,7 @@
                         motion-safe:supports-[animation-timeline:view()]:[animation-range:contain_0%_contain_18%]
                         motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_translateY(-130%)]
                         motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
+                        <span class="crt-reflection"></span>
                       </div>
                     </div>
                   </div>
@@ -212,7 +228,7 @@
                 </div>
                 <div aria-hidden="true" class="hidden [@media(min-aspect-ratio:11/10)]:block absolute inset-0 uppercase font-[family-name:Anton]">
                   <span class="
-                    absolute left-[-20.5vw] top-0 w-[50.02vw] h-[67svh]
+                    panel-left absolute left-[-20.5vw] top-0 w-[50.02vw] h-[67svh]
                     motion-safe:supports-[animation-timeline:view()]:animate-[spin_cubic-bezier(.36,0,.51,1)_both]
                     motion-safe:supports-[animation-timeline:view()]:[animation-duration:auto]
                     motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--lens]
@@ -245,9 +261,9 @@
                   <div aria-hidden="true" class="absolute pointer-events-none right-[3vw] top-[18%] w-[23vw] h-px bg-[#666666]/60 shadow-[0_1px_#222]">
                   </div>
                   <span class="
-                    absolute right-[3vw] top-[52%] -translate-y-1/2 text-right text-[min(5.88vw,12.5svh)] tracking-[-.021em]
+                    absolute right-[3vw] top-[52%] -translate-y-1/2 text-right panel-heading tracking-[-.021em]
                     leading-[1.065] text-[#f5f5f5] [text-shadow:0_1px_1px_#000,0_0_1.4vw_#ffffff12]"><span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.100s_both]">Building</span></span> <span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.174s_both]">Better</span></span> <span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.248s_both]">Software</span></span></span></span></span></span><span class="
-                    absolute right-[-20.5vw] top-0 w-[50.02vw] h-[67svh]
+                    panel-right absolute right-[-20.5vw] top-0 w-[50.02vw] h-[67svh]
                     motion-safe:supports-[animation-timeline:view()]:animate-[spin_cubic-bezier(.36,0,.51,1)_both]
                     motion-safe:supports-[animation-timeline:view()]:[animation-duration:auto]
                     motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--lens]
@@ -282,7 +298,7 @@
                   <div aria-hidden="true" class="absolute pointer-events-none left-[3vw] top-[8%] w-[7vw] h-[2.3svh] bg-[repeating-linear-gradient(115deg,#ececec_0_.48vw,transparent_.48vw_.81vw)]">
                   </div>
                   <span class="
-                    absolute left-[3vw] top-[52%] -translate-y-1/2 text-left text-[min(5.88vw,12.5svh)] tracking-[-.021em]
+                    absolute left-[3vw] top-[52%] -translate-y-1/2 text-left panel-heading tracking-[-.021em]
                     leading-[1.065] text-[#f5f5f5] [text-shadow:0_1px_1px_#000,0_0_1.4vw_#ffffff12]"><span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.650s_both]">for a</span></span> <span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.724s_both]">Smarter</span></span> <span class="block overflow-hidden"><span class="block  boot motion-safe:[transform:rotate(360deg)_translateY(105%)] motion-safe:animate-[spin_.74s_cubic-bezier(.22,.69,.24,1)_1.798s_both]">World</span></span></span></span></span></span>
                 </div>
                 <header class="sr-only">
@@ -348,18 +364,18 @@
                         motion-safe:transition-transform hover:translate-y-[.22em] focus-within:translate-y-[.22em]">
                         ⌥
                       </div>
-                      <div class="
+                      <button type="button" data-tv="Previous" aria-label="Previous channel" class="
                         flex items-center justify-center min-w-0 rounded-[.34em] bg-linear-to-b from-[#353535] to-[#1b1b1b]
                         text-white shadow-[0_.23em_0_#131313,0_.41em_0_#050505,0_.5em_.3em_#000a,inset_0_0_0_.1em_#66666695]
                         flex-1 motion-safe:transition-transform hover:translate-y-[.22em] focus-within:translate-y-[.22em]">
                         &lt;
-                      </div>
-                      <div class="
+                      </button>
+                      <button type="button" data-tv="Pause" aria-label="Pause slideshow" class="
                         flex items-center justify-center min-w-0 rounded-[.34em] bg-linear-to-b from-[#353535] to-[#1b1b1b]
                         text-white shadow-[0_.23em_0_#131313,0_.41em_0_#050505,0_.5em_.3em_#000a,inset_0_0_0_.1em_#66666695]
                         flex-1 motion-safe:transition-transform hover:translate-y-[.22em] focus-within:translate-y-[.22em]">
-                        /
-                      </div>
+                        Ⅱ
+                      </button>
                       <div class="
                         flex items-center justify-center min-w-0 rounded-[.34em] bg-linear-to-b from-[#383838] to-[#1f1f1f]
                         text-white shadow-[0_.27em_0_#1b1b1b,0_.44em_0_black,0_.5em_.25em_#0009,inset_0_1px_0_#888] w-[40%]
@@ -372,12 +388,12 @@
                         flex-1 motion-safe:transition-transform hover:translate-y-[.22em] focus-within:translate-y-[.22em]">
                         +
                       </div>
-                      <div class="
+                      <button type="button" data-tv="Next" aria-label="Next channel" class="
                         flex items-center justify-center min-w-0 rounded-[.34em] bg-linear-to-b from-[#353535] to-[#1b1b1b]
                         text-white shadow-[0_.23em_0_#131313,0_.41em_0_#050505,0_.5em_.3em_#000a,inset_0_0_0_.1em_#66666695]
                         flex-1 motion-safe:transition-transform hover:translate-y-[.22em] focus-within:translate-y-[.22em]">
                         &gt;
-                      </div>
+                      </button>
                       <div class="
                         flex items-center justify-center min-w-0 rounded-[.34em] bg-linear-to-b from-[#fdfdfd] to-[#bcbcbc]
                         text-black shadow-[0_.37em_0_#1d1d1d,0_.5em_.2em_#0008,inset_0_2px_2px_#ababab] flex-1
@@ -385,7 +401,7 @@
                         ↵
                       </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-[1.05%] mt-[calc(.26*var(--rh))] h-[max(44px,5.7svh)] [@media(min-aspect-ratio:11/10)]:h-[max(34px,6.2svh)]">
+                    <div class="brands grid gap-[1.05%] mt-[calc(.26*var(--rh))] h-[max(44px,5.7svh)] [@media(min-aspect-ratio:11/10)]:h-[max(34px,6.2svh)]">
                       <div class="
                         relative min-w-0 h-full  boot motion-safe:[transform:rotate(360deg)_translateY(.36svh)]
                         motion-safe:animate-[spin_.21s_ease-in-out_4.72s_2_alternate-reverse_both]">
@@ -435,6 +451,22 @@
                           absolute pointer-events-none bottom-[1%] left-[9%] w-[82%] h-[3px] rounded-full motion-reduce:hidden
                           curtain bg-white shadow-[0_0_10px_#ffffff]  boot motion-safe:[transform:rotate(360deg)_scaleX(0)]
                           motion-safe:animate-[spin_.42s_ease-in-out_5.01s_2_alternate_both]">
+                        </div>
+                      </div>
+                      <div class="
+                        relative min-w-0 h-full  boot motion-safe:[transform:rotate(360deg)_translateY(.36svh)]
+                        motion-safe:animate-[spin_.21s_ease-in-out_4.72s_2_alternate-reverse_both]">
+                        <button type="button" class="toopso
+                          flex items-center justify-center motion-safe:transition duration-300
+                          motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-4
+                          focus-visible:outline-white relative rounded-[.44em] size-full bg-linear-to-b from-white via-white
+                          to-[#cfcfcf]
+                          shadow-[0_.23em_0_#909090,0_.38em_0_#3d3d3d,0_.54em_.34em_#15151580,inset_0_0_0_1px_#222]
+                          hover:ring-[3px] hover:ring-white active:translate-y-1 focus-visible:z-10">Toopso</button>
+                        <div aria-hidden="true" class="
+                          absolute pointer-events-none bottom-[1%] left-[9%] w-[82%] h-[3px] rounded-full motion-reduce:hidden
+                          curtain bg-white shadow-[0_0_10px_#ffffff]  boot motion-safe:[transform:rotate(360deg)_scaleX(0)]
+                          motion-safe:animate-[spin_.42s_ease-in-out_4.57s_2_alternate_both]">
                         </div>
                       </div>
                     </div>
@@ -712,7 +744,7 @@
               <p class="mt-3 text-balance text-[clamp(1rem,1.35vw,1.75rem)] max-md:text-[clamp(.88rem,3.9vw,1.06rem)] max-md:leading-snug ">Join our team and discover the joy of work.</p>
             </div>
           </div>
-          <div class="hidden motion-safe:supports-[animation-timeline:view()]:block">
+          <div class="gallery-stage hidden motion-safe:supports-[animation-timeline:view()]:block">
             <div class="
               absolute inset-0 pointer-events-none
               motion-safe:supports-[animation-timeline:view()]:animate-[spin_steps(1,end)_both]
@@ -1200,11 +1232,11 @@
   </div>
 
   <!-- Work culture and benefits -->
-  <section id="work" class=" relative isolate motion-safe:snap-always bg-[#0a0a0a] text-[#f8f8f8] motion-safe:snap-start ">
+  <section id="work" class="work-dark  relative isolate motion-safe:snap-always bg-[#0a0a0a] text-[#f8f8f8] motion-safe:snap-start ">
       <div aria-hidden="true" class="absolute pointer-events-none inset-x-0 bottom-full h-[18svh] bg-linear-to-t from-[#0a0a0a] to-transparent"></div>
 
     <div class="
-       [view-timeline-name:--switch] max-md:gap-4 max-md:text-center  relative  grid items-center md:grid-cols-[52%_48%]
+       work-intro [view-timeline-name:--switch] max-md:gap-4 max-md:text-center  relative  grid items-center md:grid-cols-[52%_48%]
       px-[6vw] py-[7svh] min-h-[94svh] bg-[radial-gradient(ellipse_at_75%_50%,#8883,transparent_60%)]">
       <div class="
         motion-safe:supports-[animation-timeline:view()]:animate-[spin_cubic-bezier(.38,0,.32,1)_both]
@@ -1212,7 +1244,7 @@
         motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--switch]
         motion-safe:supports-[animation-timeline:view()]:[animation-range:entry_5%_entry_85%]
         motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_translateY(9svh)]">
-        <h2 class="font-[family-name:Anton] uppercase leading-[1.06] tracking-[-.018em] text-[min(12vw,9svh)] md:text-[min(8vw,14svh)]">Why Work at Sedani Digial Pvt Ltd . . .</h2>
+        <h2 class="font-[family-name:Anton] uppercase leading-[1.06] tracking-[-.018em] text-[min(12vw,9svh)] md:text-[min(8vw,14svh)]">Why Work at Sedani Digital Pvt Ltd <span class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
         <p class="mt-6 text-xl tracking-tight max-md:text-lg max-md:text-balance ">Work can be fun - let us show you how!</p>
       </div>
       <div class="
@@ -1228,7 +1260,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--switch]
           motion-safe:supports-[animation-timeline:view()]:[animation-range:entry_3%_entry_100%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_translateY(-13%)]">
-          <img src="assets/illustrations/keyboard-switch.png" alt="" class="size-full object-contain [clip-path:inset(31.6%_0_0_0)]">
+          <img loading="lazy" decoding="async" src="assets/illustrations/keyboard-switch.png" alt="" class="size-full object-contain [clip-path:inset(31.6%_0_0_0)]">
         </div>
         <div class="
           absolute inset-0 motion-safe:supports-[animation-timeline:view()]:animate-[spin_cubic-bezier(.38,0,.32,1)_both]
@@ -1236,7 +1268,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--switch]
           motion-safe:supports-[animation-timeline:view()]:[animation-range:entry_3%_entry_100%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_translateY(35%)]">
-          <img src="assets/illustrations/keyboard-switch.png" alt="" class="size-full object-contain [clip-path:inset(0_0_68.4%_0)]">
+          <img loading="lazy" decoding="async" src="assets/illustrations/keyboard-switch.png" alt="" class="size-full object-contain [clip-path:inset(0_0_68.4%_0)]">
         </div>
       </div>
     </div>
@@ -1257,7 +1289,7 @@
         md:motion-safe:supports-[animation-timeline:view()]:[animation-range:exit_0%_exit_100%]
         md:motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_perspective(105vw)_translateY(14svh)_rotateY(22deg)_scale(.78)]
         md:motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]  top-0 h-[29svh] md:h-[100svh]
-        bg-[#0a0a0a] text-[#f8f8f8]  self-start place-items-center perspective-[90vw]">
+        work-reel text-[#f8f8f8]  self-start place-items-center perspective-[90vw]">
         <div aria-hidden="true" class="absolute pointer-events-none inset-0 bg-[radial-gradient(ellipse,#8884,transparent_70%)]">
         </div>
         <div class="
@@ -1925,7 +1957,7 @@
         motion-safe:supports-[animation-timeline:view()]:[animation-range:entry_2%_entry_98%]
         md:motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_perspective(110vw)_rotateY(65deg)]">
         <div class="absolute inset-0 grayscale brightness-75">
-          <img src="assets/team/vivek-sedani.jpg" alt="" class="size-full object-cover object-[50%_36%]">
+          <img loading="lazy" decoding="async" src="assets/team/vivek-sedani.jpg" alt="" class="size-full object-cover object-[50%_36%]">
         </div>
       </div>
       <div class="
@@ -1943,7 +1975,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-range:cover_10%_cover_88%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scale(1.18)]
           motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
-          <img src="assets/team/chirag-sedani.jpeg" alt="" class="size-full object-cover object-[50%_36%]">
+          <img loading="lazy" decoding="async" src="assets/team/chirag-sedani.jpeg" alt="" class="size-full object-cover object-[50%_36%]">
         </div>
       </div>
       <h2 class="
@@ -1979,7 +2011,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-range:exit_0%_exit_100%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scale(1.17)]
           motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
-          <img src="assets/team/vivek-sedani.jpg" alt="Vivek Sedani" class="size-full object-cover object-[50%_36%]">
+          <img loading="lazy" decoding="async" src="assets/team/vivek-sedani.jpg" alt="Vivek Sedani" class="size-full object-cover object-[50%_36%]">
         </div>
         </div>
         <h3 class="
@@ -2062,7 +2094,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-range:cover_15%_cover_100%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scale(1.17)]
           motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
-          <img src="assets/team/chirag-sedani.jpeg" alt="Chirag Sedani" class="size-full object-cover object-[50%_36%]">
+          <img loading="lazy" decoding="async" src="assets/team/chirag-sedani.jpeg" alt="Chirag Sedani" class="size-full object-cover object-[50%_36%]">
         </div>
         <h3 class="
           font-[family-name:Anton] uppercase leading-[1.06] tracking-[-.018em] absolute inset-x-0 bottom-0 text-white p-[6%]
@@ -2146,7 +2178,7 @@
           motion-safe:supports-[animation-timeline:view()]:[animation-timeline:--office]
           motion-safe:supports-[animation-timeline:view()]:[animation-range:contain_0%_contain_100%]
           motion-safe:supports-[animation-timeline:view()]:[transform:rotate(360deg)_scale(1.47)]">
-          <img src="assets/team/office-panorama.jpg" alt="Sedani team working at their desks" class="
+          <img loading="lazy" decoding="async" src="assets/team/office-panorama.jpg" alt="Sedani team working at their desks" class="
             size-full object-cover brightness-125
             max-md:motion-safe:supports-[animation-timeline:view()]:animate-[spin_linear_both]
             max-md:motion-safe:supports-[animation-timeline:view()]:[animation-duration:auto]
@@ -2272,7 +2304,7 @@
                         </div>
                         <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white left-0 w-1/2 -translate-z-1">
                           <div class="absolute inset-x-[8%] inset-y-[10%]">
-                            <img src="assets/society/evening-outreach.webp" alt="Community outreach in the evening" class="size-full object-contain drop-shadow-md">
+                            <img loading="lazy" decoding="async" src="assets/society/evening-outreach.webp" alt="Community outreach in the evening" class="size-full object-contain drop-shadow-md">
                           </div>
                           <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                             01
@@ -2282,7 +2314,7 @@
                         </figure>
                         <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white right-0 w-1/2 -translate-z-1">
                           <div class="absolute inset-x-[8%] inset-y-[10%]">
-                            <img src="assets/society/children-at-mealtime.webp" alt="Children gathered for a meal" class="size-full object-contain drop-shadow-md">
+                            <img loading="lazy" decoding="async" src="assets/society/children-at-mealtime.webp" alt="Children gathered for a meal" class="size-full object-contain drop-shadow-md">
                           </div>
                           <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                             06
@@ -2300,7 +2332,7 @@
                           motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
                           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0 [transform:translateZ(.6px)]">
                             <div class="absolute inset-x-[8%] inset-y-[10%]">
-                              <img src="assets/society/community-meal.webp" alt="Community meal" class="size-full object-contain drop-shadow-md">
+                              <img loading="lazy" decoding="async" src="assets/society/community-meal.webp" alt="Community meal" class="size-full object-contain drop-shadow-md">
                             </div>
                             <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                               04
@@ -2312,7 +2344,7 @@
                             absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424]
                             text-white inset-x-0 [transform:rotateY(180deg)_translateZ(.6px)]">
                             <div class="absolute inset-x-[8%] inset-y-[10%]">
-                              <img src="assets/society/supply-distribution.webp" alt="Evening distribution of supplies" class="size-full object-contain drop-shadow-md">
+                              <img loading="lazy" decoding="async" src="assets/society/supply-distribution.webp" alt="Evening distribution of supplies" class="size-full object-contain drop-shadow-md">
                             </div>
                             <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                               05
@@ -2340,7 +2372,7 @@
                               motion-safe:supports-[animation-timeline:view()]:[animation-direction:reverse]">
                               <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0 [transform:translateZ(.6px)]">
                                 <div class="absolute inset-x-[8%] inset-y-[10%]">
-                                  <img src="assets/society/outdoor-gathering.webp" alt="Outdoor gathering" class="size-full object-contain drop-shadow-md">
+                                  <img loading="lazy" decoding="async" src="assets/society/outdoor-gathering.webp" alt="Outdoor gathering" class="size-full object-contain drop-shadow-md">
                                 </div>
                                 <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                                   02
@@ -2352,7 +2384,7 @@
                                 absolute top-0 h-full grid place-items-center backface-hidden border border-black/10
                                 bg-[#242424] text-white inset-x-0 [transform:rotateY(180deg)_translateZ(.6px)]">
                                 <div class="absolute inset-x-[8%] inset-y-[10%]">
-                                  <img src="assets/society/children-outdoors.webp" alt="Children outdoors" class="size-full object-contain drop-shadow-md">
+                                  <img loading="lazy" decoding="async" src="assets/society/children-outdoors.webp" alt="Children outdoors" class="size-full object-contain drop-shadow-md">
                                 </div>
                                 <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
                                   03
@@ -2376,7 +2408,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/evening-outreach.webp" alt="Community outreach in the evening" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/evening-outreach.webp" alt="Community outreach in the evening" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               01
@@ -2388,7 +2420,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/outdoor-gathering.webp" alt="Outdoor gathering" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/outdoor-gathering.webp" alt="Outdoor gathering" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               02
@@ -2400,7 +2432,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/children-outdoors.webp" alt="Children outdoors" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/children-outdoors.webp" alt="Children outdoors" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               03
@@ -2412,7 +2444,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/community-meal.webp" alt="Community meal" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/community-meal.webp" alt="Community meal" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               04
@@ -2424,7 +2456,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/supply-distribution.webp" alt="Evening distribution of supplies" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/supply-distribution.webp" alt="Evening distribution of supplies" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] left-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               05
@@ -2436,7 +2468,7 @@
         <div class="relative h-[62svh]">
           <figure class="absolute top-0 h-full grid place-items-center backface-hidden border border-black/10 bg-[#242424] text-white inset-x-0">
             <div class="absolute inset-x-[8%] inset-y-[10%]">
-              <img src="assets/society/children-at-mealtime.webp" alt="Children gathered for a meal" class="size-full object-contain drop-shadow-md">
+              <img loading="lazy" decoding="async" src="assets/society/children-at-mealtime.webp" alt="Children gathered for a meal" class="size-full object-contain drop-shadow-md">
             </div>
             <div class="absolute bottom-[3%] right-[7%] text-[min(2.5vw,1.55svh)] font-mono tracking-widest">
               06
@@ -2497,7 +2529,7 @@
               </div>
             </div>
             <div class="absolute inset-[14%] overflow-hidden rounded-full bg-white">
-              <img src="assets/illustrations/vision-telescope.webp" alt="Telescope on a rising arrow" class="size-full p-[6%] object-contain rounded-full bg-white">
+              <img loading="lazy" decoding="async" src="assets/illustrations/vision-telescope.webp" alt="Telescope on a rising arrow" class="size-full p-[6%] object-contain rounded-full bg-white">
               <div class="absolute inset-0 [transform:rotate(0deg)] hidden motion-safe:supports-[animation-timeline:view()]:block">
                 <div aria-hidden="true" class="
                   absolute pointer-events-none inset-0 bg-linear-to-r from-black via-neutral-700 to-neutral-950
@@ -2770,7 +2802,7 @@
               absolute inset-0 rounded-t-full rounded-b-[6%] bg-linear-to-br from-neutral-400 via-white to-neutral-600
               shadow-[0_.18em_0_#777,0_.34em_0_#444,0_1.2em_1.3em_#0005]">
               <div class="absolute inset-[2%] rounded-t-full rounded-b-[6%] bg-white overflow-hidden shadow-[inset_0_0_1em_#0002]">
-                <img src="assets/illustrations/mission-climb.webp" alt="People climbing together" class="absolute inset-x-0 bottom-0 w-full h-auto">
+                <img loading="lazy" decoding="async" src="assets/illustrations/mission-climb.webp" alt="People climbing together" class="absolute inset-x-0 bottom-0 w-full h-auto">
               </div>
             </div>
           </div>
@@ -2844,7 +2876,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.731959em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-0.103093em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-0.103093em] invert">
               </div>
             </div>
           </div>
@@ -2860,7 +2892,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.742268em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-0.865979em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-0.865979em] invert">
               </div>
             </div>
           </div>
@@ -2876,7 +2908,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.845361em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-1.628866em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-1.628866em] invert">
               </div>
             </div>
           </div>
@@ -2892,7 +2924,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.948454em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-2.474227em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-2.474227em] invert">
               </div>
             </div>
           </div>
@@ -2908,7 +2940,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.793814em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-3.42268em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-3.42268em] invert">
               </div>
             </div>
           </div>
@@ -2924,7 +2956,7 @@
               shadow-[inset_0_2px_2px_#fff6,0_.12em_0_#111,0_.23em_0_#050505,0_.4em_.3em_#0009]
               motion-safe:transition-transform duration-300 hover:translate-y-[.14em]">
               <div class="relative overflow-hidden w-[0.226804em] h-[1em]">
-                <img src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-4.247423em] invert">
+                <img loading="lazy" decoding="async" src="assets/brands/sedani-wordmark.png" alt="" class="absolute h-full w-auto max-w-none left-[-4.247423em] invert">
               </div>
             </div>
           </div>
@@ -2935,7 +2967,7 @@
   <div class="mt-[6svh]">
     <div class="flex flex-wrap gap-7 justify-between items-start">
       <a href="https://sedani.digital/" class="block w-fit focus-visible:outline-4">
-      <img src="assets/brands/sedani-footer.webp" alt="Sedani Digital Private Limited" class="w-32 invert"></a>
+      <img loading="lazy" decoding="async" src="assets/brands/sedani-footer.webp" alt="Sedani Digital Private Limited" class="w-32 invert"></a>
       <div class="grid gap-2 text-sm">
         <p class="">CIN: U72900GJ2017PTC097085</p>
         <p class="max-w-sm">B304-404, Navratna Corporate Park, Iskon Ambli Road, Ahmedabad 380058</p>
