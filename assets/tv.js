@@ -105,8 +105,41 @@
   pause.onclick = () => { paused = !paused; schedule() }
   for (const element of [skip, power]) element.addEventListener('change', () => schedule())
   document.addEventListener('visibilitychange', () => schedule())
-  tune(0)
-  schedule(skip.checked ? 6000 : 11000)
+  // Hand off only the current tab's state. Direct visits keep their original intro.
+  const themeLink = document.querySelector('.theme-switch')
+  const galleryPause = document.getElementById('pause')
+  const stateKey = 'sedani:theme-switch'
+  themeLink.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    try {
+      sessionStorage.setItem(stateKey, JSON.stringify({
+        target: themeLink.href, time: Date.now(), y: scrollY, current, paused,
+        team: power.checked, galleryPaused: galleryPause.checked
+      }))
+    } catch { /* The link also works when storage is blocked. */ }
+  })
+
+  let saved
+  try {
+    const state = JSON.parse(sessionStorage.getItem(stateKey))
+    sessionStorage.removeItem(stateKey)
+    if (state?.target === location.href && Date.now() - state.time < 30000) saved = state
+  } catch { /* Use the normal opening. */ }
+
+  if (saved) {
+    skip.checked = true
+    paused = saved.paused
+    galleryPause.checked = saved.galleryPaused
+    tune(saved.current)
+    power.checked = saved.team
+    schedule()
+    const restore = () => window.scrollTo({top: saved.y, behavior: 'instant'})
+    restore()
+    document.fonts.ready.then(restore)
+  } else {
+    tune(0)
+    schedule(skip.checked ? 6000 : 11000)
+  }
 })()
 
 ;(() => {
